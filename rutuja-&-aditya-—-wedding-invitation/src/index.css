@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel Decorative", Georgia, serif;
+  --font-serif-body: "Cormorant Garamond", Georgia, serif;
+  --font-devanagari: "Noto Serif Devanagari", Georgia, serif;
+  --color-cream: #fbf5e5;
+  --color-cream-alt: #fbf5e6;
+  --color-parchment: #f6eedb;
+  --color-parchment-hover: #ede0c0;
+  --color-olive-ink: #2f301e;
+  --color-shloka-ink: #3a2c15;
+  --color-body-ink: #433f2b;
+  --color-body-deep: #3d3926;
+  --color-muted-ink: #574e36;
+  --color-placeholder-ink: #63593e;
+  --color-gold-accent: #73561f;
+  --color-gold-deep: #684d1a;
+  --color-gold-rule: #b08d47;
+  --color-gold-border: #9e7d3b;
+}
+
+@layer base {
+  html {
+    background-color: #fbf5e5;
+    color: #2f301e;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fbf5e5;
+    color: #2f301e;
+    overflow-x: clip;
+    margin: 0;
+  }
+}
+
+.font-display {
+  font-family: "Cinzel Decorative", Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-devanagari {
+  font-family: "Noto Serif Devanagari", Georgia, serif;
+}
+
+.art-blend {
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Smooth hairline parchment paper texture subtle grain */
+.paper-surface {
+  background-color: #fbf5e5;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 250, 238, 0.72), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(240, 227, 198, 0.25), transparent 75%);
+}
+
+/* Scroll parchment inner body */
+.scroll-paper {
+  background:
+    linear-gradient(90deg, rgba(168, 134, 72, 0.22) 0%, rgba(253, 248, 235, 0.96) 5%, #fdf8ec 50%, rgba(253, 248, 235, 0.96) 95%, rgba(168, 134, 72, 0.22) 100%);
+  box-shadow:
+    inset 0 18px 26px -18px rgba(104, 77, 26, 0.32),
+    inset 0 -18px 26px -18px rgba(104, 77, 26, 0.32),
+    0 12px 30px -18px rgba(64, 46, 16, 0.24);
+}
+
+/* Hide scrollbars cleanly for horizontal photo carousel */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Falling rose & lotus petals shower (~7s) */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  32% {
+    transform: translate3d(var(--drift-a, 28px), 28vh, 0) rotate(120deg) rotateY(180deg);
+  }
+  65% {
+    transform: translate3d(var(--drift-b, -26px), 68vh, 0) rotate(260deg) rotateY(360deg);
+    opacity: 0.88;
+  }
+  92% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--drift-c, 18px), 112vh, 0) rotate(400deg) rotateY(540deg);
+    opacity: 0;
+  }
+}
+
+.petal-animate {
+  animation: petalFall var(--petal-dur, 6.8s) cubic-bezier(0.32, 0.08, 0.52, 0.95) var(--petal-delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-animate {
+    animation: none;
+    display: none;
+  }
+  .reveal-item,
+  .reveal-art {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Reveal transitions (compositor properties only) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-art-down {
+  opacity: 0;
+  transform: translate3d(0, -28px, 0);
+  transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-art-down.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-art-up {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-art-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-art-left {
+  opacity: 0;
+  transform: translate3d(-24px, -12px, 0);
+  transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-art-left.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-art-right {
+  opacity: 0;
+  transform: translate3d(24px, 12px, 0);
+  transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-art-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Word-by-word shloka fade */
+@keyframes shlokaWord {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.shloka-word {
+  display: inline-block;
+  opacity: 0;
+  animation: shlokaWord 650ms cubic-bezier(0.16, 1, 0.3, 1) var(--word-delay, 0ms) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shloka-word {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Subtle swaying bells once visible */
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.1deg); }
+}
+
+.bells-sway {
+  transform-origin: top center;
+  animation: gentleSway 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bells-sway {
+    animation: none;
+  }
+}
